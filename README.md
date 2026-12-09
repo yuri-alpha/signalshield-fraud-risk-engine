@@ -111,6 +111,16 @@ Rules complement the model; they do not silently override it. A rule or a valida
 
 Average precision is the primary ranking metric for the imbalanced target. Accuracy is intentionally omitted. The risk score is not claimed to be calibrated. The validation-selected threshold is a demo policy and needs recalibration for any real population.
 
+## Optional public-data benchmark
+
+The core demo is fully synthetic so it is reproducible and can demonstrate behavioral rules and a deliberate time shift without redistributing payment records. For an external rare-event ranking check, run:
+
+```powershell
+python benchmark_ulb.py
+```
+
+The script downloads OpenML dataset 1597 into the local scikit-learn cache and does not commit the data. OpenML describes 284,807 card transactions over two days with 492 fraud labels. Because its time span is short and its features are anonymized PCA components, this benchmark cannot establish drift resilience or rule explainability. See the [dataset research note](docs/DATASET_RESEARCH.md); check the source terms before any redistribution.
+
 ## Illustrative economics
 
 The report estimates exposure in reviewed synthetic fraud cases under a stated review-effectiveness assumption, then subtracts an assumed cost per review. Change the assumptions in train.py before using this scenario in an interview. Do not call it realized savings: it is a counterfactual calculation over synthetic labels.
@@ -122,7 +132,7 @@ The report estimates exposure in reviewed synthetic fraud cases under a stated r
 - `train.py` — chronological model selection, holdout metrics and artifact creation
 - `api.py` — FastAPI /health and /score
 - `dashboard.py` — Streamlit performance and transaction simulator
-- `docs/MODEL_CARD.md` — intended use, data, evaluation and limitations
+- `docs/MODEL_CARD.md` — intended use, data, evaluation and limitations\n- `docs/DATASET_RESEARCH.md` — public dataset research and benchmark scope
 - `docs/PROJECT_BRIEF.md` — recruiter walkthrough and bilingual resume bullets
 - `data/README.md` — synthetic-data provenance
 
