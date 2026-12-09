@@ -32,6 +32,16 @@ st.info(
     f"Model selected on validation only: **{report['selected_model']}**. "
     "All performance values come from a chronological holdout on synthetic data."
 )
+capacity = metrics["target_review_capacity"]
+actual_review_rate = metrics["actual_policy_review_rate_including_rules"]
+if metrics["review_capacity_status"] == "OVER_CAPACITY":
+    st.warning(
+        f"Review capacity alert: policy rules and model route {actual_review_rate:.1%} "
+        f"to review against a {capacity:.1%} target ({metrics['review_capacity_overrun_ratio']:.1f}×). "
+        "Tune rule precision, add priority tiers, or plan additional analyst capacity."
+    )
+else:
+    st.success(f"Review queue is within the {capacity:.1%} target capacity.")
 
 left, right = st.columns(2)
 with left:
