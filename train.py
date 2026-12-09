@@ -81,6 +81,8 @@ def main() -> None:
     precision_at_capacity = float(y_test.iloc[selected].mean())
     fraud_capture = float(y_test.iloc[selected].sum() / max(1, y_test.sum()))
 
+    actual_review_rate = float(review.mean())
+    capacity_overrun_ratio = actual_review_rate / args.review_capacity
     reviewed = test.loc[review]
     captured_fraud_amount = float(
         (reviewed["amount"] * reviewed["fraud_label"]).sum()
@@ -109,7 +111,9 @@ def main() -> None:
             "precision_at_review_capacity": precision_at_capacity,
             "fraud_capture_at_review_capacity": fraud_capture,
             "target_review_capacity": args.review_capacity,
-            "actual_policy_review_rate_including_rules": float(review.mean()),
+            "actual_policy_review_rate_including_rules": actual_review_rate,
+            "review_capacity_overrun_ratio": capacity_overrun_ratio,
+            "review_capacity_status": "OVER_CAPACITY" if capacity_overrun_ratio > 1 else "WITHIN_CAPACITY",
             "test_fraud_prevalence": float(y_test.mean()),
         },
         "illustrative_unit_economics": {
