@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import pandas as pd
-import plotly.express as px
 import streamlit as st
 
 from signalshield.data import FEATURES
@@ -69,7 +68,7 @@ st.json(
 st.subheader("Try a transaction")
 with st.form("transaction"):
     a, b, c = st.columns(3)
-    amount = a.number_input("Amount", min_value=1.0, value=680.0, step=25.0)
+    amount = a.number_input("Amount (USD)", min_value=1.0, value=680.0, step=25.0)
     account_age = b.number_input("Account age (days)", min_value=0.0, value=5.0)
     velocity = c.number_input("Transactions in last hour", min_value=0, value=4)
     devices = a.number_input("Devices in last 30 days", min_value=1, value=2)
