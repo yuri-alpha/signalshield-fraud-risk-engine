@@ -24,8 +24,9 @@ report = json.loads(report_path.read_text(encoding="utf-8"))
 metrics = report["test"]
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Test PR-AUC", f"{metrics['average_precision']:.3f}")
-k2.metric("Fraud captured in top 2%", f"{metrics['fraud_capture_at_review_capacity']:.1%}")
-k3.metric("Precision in top 2%", f"{metrics['precision_at_review_capacity']:.1%}")
+capacity_label = f"{metrics['target_review_capacity']:.0%}"
+k2.metric(f"Fraud captured in top {capacity_label}", f"{metrics['fraud_capture_at_review_capacity']:.1%}")
+k3.metric(f"Precision in top {capacity_label}", f"{metrics['precision_at_review_capacity']:.1%}")
 k4.metric("Policy review rate", f"{metrics['actual_policy_review_rate_including_rules']:.1%}")
 st.info(
     f"Model selected on validation only: **{report['selected_model']}**. "
