@@ -70,29 +70,31 @@ st.subheader("Synthetic review queue")
 queue_sample = make_dataset(rows=3_000, seed=314)
 queue_scores = model.predict_proba(queue_sample[FEATURES])[:, 1]
 queue_sample["risk_score"] = queue_scores
-queue_sample["reason_codes"] = [
-    "; ".join(rule_reasons(row)) or (
-        "Model score above review threshold" if score >= policy["review_threshold"] else ""
-    )
-    for row, score in zip(queue_sample[FEATURES].to_dict("records"), queue_scores)
-]
+queue_reasons = []
+for row, score in zip(queue_sample[FEATURES].to_dict("records"), queue_scores):
+    reasons = rule_reasons(row)
+    if score >= policy["review_threshold"]:
+        reasons.append("Model score above review threshold")
+    queue_reasons.append("; ".join(reasons))
+queue_sample["reason_codes"] = queue_reasons
+queue_sample["risk_score_pct"] = queue_scores * 100
 queue = queue_sample[
     (queue_sample["risk_score"] >= policy["review_threshold"])
     | queue_sample["reason_codes"].str.contains("Known|New device|High transaction|chargeback|Large payment|Model score", case=False, regex=True)
 ].sort_values("risk_score", ascending=False).head(12)
 st.caption("Deterministic synthetic sample · highest-scored review candidates · no real cardholder data")
 st.dataframe(
-    queue[["event_time", "amount", "risk_score", "reason_codes"]]
+    queue[["event_time", "amount", "risk_score_pct", "reason_codes"]]
     .rename(columns={
         "event_time": "Event time (UTC)",
         "amount": "Amount (synthetic USD)",
-        "risk_score": "Model score",
+        "risk_score_pct": "Model score (%)",
         "reason_codes": "Review reason",
     }),
     hide_index=True,
     use_container_width=True,
-    column_config={"Model score": st.column_config.ProgressColumn(
-        "Model score", min_value=0, max_value=1, format="%.1%%"
+    column_config={"Model score (%)": st.column_config.ProgressColumn(
+        "Model score (%)", min_value=0, max_value=100, format="%.1f%%"
     )},
 )
 
