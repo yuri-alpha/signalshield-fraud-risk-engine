@@ -132,7 +132,8 @@ The report estimates exposure in reviewed synthetic fraud cases under a stated r
 - `train.py` — chronological model selection, holdout metrics and artifact creation
 - `api.py` — FastAPI /health and /score
 - `dashboard.py` — Streamlit performance and transaction simulator
-- `docs/MODEL_CARD.md` — intended use, data, evaluation and limitations\n- `docs/DATASET_RESEARCH.md` — public dataset research and benchmark scope
+- `docs/MODEL_CARD.md` — intended use, data, evaluation and limitations
+- `docs/DATASET_RESEARCH.md` — public dataset research and benchmark scope
 - `docs/PROJECT_BRIEF.md` — recruiter walkthrough and bilingual resume bullets
 - `data/README.md` — synthetic-data provenance
 
