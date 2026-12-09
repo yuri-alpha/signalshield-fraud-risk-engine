@@ -102,7 +102,7 @@ st.dataframe(
         "reason_codes": "Review reason",
     }),
     hide_index=True,
-    use_container_width=True,
+    width="stretch",
     column_config={"Model score (%)": st.column_config.ProgressColumn(
         "Model score (%)", min_value=0, max_value=100, format="%.1f%%"
     )},
