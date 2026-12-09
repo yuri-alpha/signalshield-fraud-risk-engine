@@ -27,10 +27,16 @@ def rule_reasons(transaction: dict[str, Any]) -> list[str]:
         if isinstance(key, tuple):
             left, right = key
             left_limit, right_limit = condition
-            triggered = (
-                float(transaction.get(left, 0)) >= left_limit
-                and float(transaction.get(right, 0)) >= right_limit
-            )
+            if _ == "large_new_account":
+                triggered = (
+                    float(transaction.get(left, 0)) >= left_limit
+                    and float(transaction.get(right, 0)) <= right_limit
+                )
+            else:
+                triggered = (
+                    float(transaction.get(left, 0)) >= left_limit
+                    and float(transaction.get(right, 0)) >= right_limit
+                )
         elif key == "known_compromised_device":
             triggered = int(transaction.get(key, 0)) == condition
         else:
