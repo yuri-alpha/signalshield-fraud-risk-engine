@@ -23,11 +23,11 @@ RULES = (
 
 def rule_reasons(transaction: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
-    for _, key, condition, label in RULES:
+    for rule_id, key, condition, label in RULES:
         if isinstance(key, tuple):
             left, right = key
             left_limit, right_limit = condition
-            if _ == "large_new_account":
+            if rule_id == "large_new_account":
                 triggered = (
                     float(transaction.get(left, 0)) >= left_limit
                     and float(transaction.get(right, 0)) <= right_limit
@@ -56,8 +56,18 @@ def score_transaction(model: Any, policy: dict[str, Any], transaction: dict[str,
         raise ValueError("All transaction features must be finite.")
     if values["amount"] <= 0:
         raise ValueError("amount must be greater than zero.")
+    for name in ("account_age_days", "transactions_1h", "distance_from_last_km", "chargebacks_90d"):
+        if values[name] < 0:
+            raise ValueError(f"{name} must be nonnegative.")
+    if values["devices_30d"] < 1:
+        raise ValueError("devices_30d must be at least one.")
     if not 0 <= values["merchant_risk"] <= 1:
         raise ValueError("merchant_risk must be between zero and one.")
+    for name in ("is_international", "is_new_device", "known_compromised_device"):
+        if values[name] not in (0, 1):
+            raise ValueError(f"{name} must be zero or one.")
+    if not 0 <= values["event_hour"] <= 23:
+        raise ValueError("event_hour must be between zero and 23.")
 
     probability = float(model.predict_proba(pd.DataFrame([values], columns=FEATURES))[0, 1])
     threshold = float(policy["review_threshold"])
