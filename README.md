@@ -111,6 +111,21 @@ Rules complement the model; they do not silently override it. A rule or a valida
 
 Average precision is the primary ranking metric for the imbalanced target. Accuracy is intentionally omitted. The risk score is not claimed to be calibrated. The validation-selected threshold is a demo policy and needs recalibration for any real population.
 
+## Reproduced default run
+
+Command: python train.py --rows 40000 --seed 2026
+
+| Synthetic holdout metric | Result |
+|---|---:|
+| Test fraud prevalence | 3.40% |
+| Average precision (PR-AUC) | 0.142 |
+| ROC-AUC | 0.723 |
+| Precision in top 2% model scores | 23.75% |
+| Fraud capture in top 2% model scores | 13.97% |
+| Actual policy review rate after rules | 6.58% |
+
+This run selected logistic regression by validation average precision. The 2% figure is the model-score review target; rules increase the actual policy queue to 6.58%, or about 3.3× the target. The dashboard surfaces this as a capacity alert. This is a useful operating trade-off to discuss, and all numbers above are **synthetic holdout results**, not production performance.
+
 ## Optional public-data benchmark
 
 The core demo is fully synthetic so it is reproducible and can demonstrate behavioral rules and a deliberate time shift without redistributing payment records. For an external rare-event ranking check, run:
