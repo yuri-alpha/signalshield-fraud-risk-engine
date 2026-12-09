@@ -14,7 +14,7 @@ The binary target is the generator's simulated fraud label. Inputs are transacti
 
 ## Training and evaluation
 
-The default run uses 40,000 rows, sorted by event time and split 65% / 15% / 20% into train, validation, and final test. Logistic regression and random forest are compared by validation average precision. The selected estimator and review threshold are fixed before the final test evaluation. The target model review capacity is 2%; explicit rule reviews may increase the observed review rate.
+The default run uses 40,000 rows, sorted by event time and split 65% / 15% / 20% into train, validation, and final test. Logistic regression and random forest are compared by validation average precision. The selected estimator and review threshold are fixed before the final test evaluation. The target model-score review capacity is 2%; explicit rule reviews may increase the observed policy review rate. The reproduced default run records a 6.58% total review rate and a 3.29x capacity overrun, which is flagged in the dashboard.
 
 Report average precision (primary rare-event ranking metric), ROC-AUC, precision in the top-capacity score band, fraud capture in that band, and total policy review rate. No random row split is used.
 
