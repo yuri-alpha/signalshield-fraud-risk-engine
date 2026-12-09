@@ -65,7 +65,7 @@ def make_dataset(rows: int = 40_000, seed: int = 2026) -> pd.DataFrame:
         + drift
     )
     probability = 1 / (1 + np.exp(-logit))
-    fraud = rng.binomial(1, probability, rows)[order]
+    fraud = rng.binomial(1, probability, rows)
 
     frame = pd.DataFrame(
         {
