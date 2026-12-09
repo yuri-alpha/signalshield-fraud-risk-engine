@@ -1,0 +1,36 @@
+{
+  "data_notice": "Entirely synthetic; no real customers, cards, merchants or transactions.",
+  "seed": 2026,
+  "rows": 40000,
+  "fraud_prevalence": 0.025675,
+  "split": {
+    "train": 26000,
+    "validation": 6000,
+    "test": 8000,
+    "method": "Chronological 65% / 15% / 20% split"
+  },
+  "model_selection_validation_average_precision": {
+    "logistic_regression": 0.114574142482274,
+    "random_forest": 0.10471230367168899
+  },
+  "selected_model": "logistic_regression",
+  "test": {
+    "average_precision": 0.14211123529987985,
+    "roc_auc": 0.722571569388625,
+    "precision_at_review_capacity": 0.2375,
+    "fraud_capture_at_review_capacity": 0.13970588235294118,
+    "target_review_capacity": 0.02,
+    "actual_policy_review_rate_including_rules": 0.06575,
+    "review_capacity_overrun_ratio": 3.2875,
+    "review_capacity_status": "OVER_CAPACITY",
+    "test_fraud_prevalence": 0.034
+  },
+  "illustrative_unit_economics": {
+    "review_effectiveness_assumption": 0.7,
+    "review_cost_per_case_assumption": 1.5,
+    "estimated_avoided_fraud_exposure": 3326.7953494684148,
+    "estimated_review_cost": 789,
+    "estimated_net_exposure_reduction": 2537.7953494684148,
+    "notice": "Scenario estimate on synthetic labels; not observed savings or a production forecast."
+  }
+}
