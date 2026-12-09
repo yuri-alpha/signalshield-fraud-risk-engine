@@ -10,7 +10,7 @@ Generated locally by signalshield.data.make_dataset with NumPy seed 2026. All ev
 
 ## Target and features
 
-The binary target is the generator's simulated fraud label. Inputs are transaction amount, account tenure, recent transaction velocity, device count, merchant risk, cross-border indicator, new-device indicator, distance from the preceding transaction, recent chargebacks, a synthetic compromised-device flag, and hour of day. Transaction ID, event timestamp, and target are excluded from model features.
+The binary target is the generator's simulated fraud label. Inputs are transaction amount (synthetic USD), account tenure, recent transaction velocity, device count, merchant risk, cross-border indicator, new-device indicator, distance from the preceding transaction, recent chargebacks, a synthetic compromised-device flag, and hour of day. Transaction ID, event timestamp, and target are excluded from model features.
 
 ## Training and evaluation
 
