@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated demo artifacts
+artifacts/
+data/synthetic_transactions.csv
