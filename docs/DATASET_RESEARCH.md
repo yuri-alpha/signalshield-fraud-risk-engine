@@ -2,7 +2,7 @@
 
 ## Primary demo data: generated locally
 
-The default demo uses a seeded, fully synthetic transaction stream. The generator exposes behavioral fields needed to demonstrate review rules and adds a controlled change in fraud mechanism over time. It keeps the project runnable without accounts, network access, redistribution questions, or personal data.
+The default demo uses a seeded, fully synthetic transaction stream with amounts expressed in synthetic USD. The generator exposes behavioral fields needed to demonstrate review rules and adds a controlled change in fraud mechanism over time. It keeps the project runnable without accounts, network access, redistribution questions, or personal data.
 
 Synthetic performance is not evidence of real-world model quality. The generator is an engineering fixture for showing a reproducible workflow and policy surface.
 
