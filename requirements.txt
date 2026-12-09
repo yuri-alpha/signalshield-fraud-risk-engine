@@ -4,5 +4,5 @@ scikit-learn>=1.5
 joblib>=1.4
 fastapi>=0.115
 uvicorn[standard]>=0.32
-streamlit>=1.40
+streamlit>=1.49
 plotly>=5.24
