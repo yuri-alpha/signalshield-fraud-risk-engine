@@ -49,7 +49,7 @@ def make_dataset(rows: int = 40_000, seed: int = 2026) -> pd.DataFrame:
     # A distribution shift after day 120 makes out-of-time monitoring meaningful.
     drift = (days >= 120).astype(float) * 0.45
     logit = (
-        -5.1
+        -6.0
         + 0.62 * np.log1p(amount / 40)
         + 1.05 * (account_age < 14)
         + 0.28 * transactions_1h
